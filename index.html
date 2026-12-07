@@ -198,7 +198,7 @@ var DATOS={
   nombre:"Anel Guadalupe",apellido:"Cruz Mollo",fecha:"2026-12-12T20:00:00",
   whatsapp:"59174255994",mensaje:"Hola, confirmo mi asistencia a tu graduación.",
   direccion:"Iglesia, Tupiza, Bolivia", /* texto que busca Google Maps al tocar CÓMO LLEGAR */
-  foto:"anel.jfif", /* nombre de tu foto, en la MISMA carpeta que este archivo */
+  foto:"anel1.jfif", /* nombre de tu foto, en la MISMA carpeta que este archivo */
   mapaUrl:"",   /* opcional: pega aquí el enlace exacto de Google Maps (Compartir > Copiar enlace) */
   mapaImg:""    /* opcional: nombre de tu imagen del mapa, ej: "mapa.jpg" (misma carpeta) */
 };
@@ -258,13 +258,16 @@ function tic(){
 }
 tic();setInterval(tic,1000);
 
-/* Foto fija */
-if(DATOS.foto){
+/* Foto fija: prueba varios nombres hasta encontrar la imagen */
+var cand=[DATOS.foto,"anel.jpg","anel.jpeg","anel.png","anel.webp","anel.jfif","Anel.jpg","Anel.jfif","anel.jfif.jpg","foto.jpg"].filter(Boolean);
+(function probar(n){
+  if(n>=cand.length)return;
   var im=new Image();
   im.alt="Foto de "+DATOS.nombre;
   im.onload=function(){$('fotoBox').innerHTML='';$('fotoBox').appendChild(im)};
-  im.src=DATOS.foto;
-}
+  im.onerror=function(){probar(n+1)};
+  im.src=encodeURI(cand[n]);
+})(0);
 
 /* Música suave (generada en el navegador) */
 var ctx,timer,sonando=false,notas=[261.6,329.6,392,523.3,392,329.6,293.7,349.2,440,587.3,440,349.2],k=0;
