@@ -48,7 +48,7 @@ section{position:relative;padding:34px 38px;text-align:center}
 .birrete-grande{width:min(78%,300px);margin:20px auto 0}
 .nombre{font-size:4.6rem;line-height:.95;color:var(--vino);margin:10px 0 0}
 .apellido{font-family:'Playfair Display',serif;font-weight:600;letter-spacing:.08em;color:var(--vino);font-size:1.1rem;margin:0 0 20px;text-transform:uppercase}
-.foto{position:relative;width:min(78%,270px);margin:10px auto 0;background:#fff;padding:10px 10px 38px;box-shadow:0 10px 24px rgba(0,0,0,.25);transform:rotate(-3deg);cursor:pointer}
+.foto{position:relative;width:min(78%,270px);margin:10px auto 0;background:#fff;padding:10px 10px 38px;box-shadow:0 10px 24px rgba(0,0,0,.25);transform:rotate(-3deg)}
 .foto .img{aspect-ratio:1/1;background:linear-gradient(#f0dfe0,#dcb8bf);display:grid;place-items:center;overflow:hidden}
 .foto img{width:100%;height:100%;object-fit:cover}
 .foto span{position:absolute;bottom:10px;left:0;right:0;font-size:.8rem;font-style:italic}
@@ -139,11 +139,9 @@ section{position:relative;padding:34px 38px;text-align:center}
     </svg>
     <div class="nombre script" id="nombre">Anel Guadalupe</div>
     <p class="apellido" id="apellido">Cruz Mollo</p>
-    <label class="foto" title="Toca para cambiar la foto">
+    <div class="foto">
       <div class="img" id="fotoBox"><svg viewBox="0 0 100 100" width="70%" fill="#b87884"><circle cx="50" cy="38" r="18"/><path d="M12 100 C14 66 86 66 88 100Z"/></svg></div>
-      <span>Toca para subir tu foto</span>
-      <input type="file" accept="image/*" id="fotoIn" hidden>
-    </label>
+    </div>
     <div style="height:30px"></div>
   </section>
 
@@ -166,9 +164,9 @@ section{position:relative;padding:34px 38px;text-align:center}
     <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#7a1f3d" stroke-width="1.4" style="margin:0 auto"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
     <div class="fecha"><i>SÁBADO</i><b>12</b><i>DICIEMBRE</i></div>
     <p class="anio">2026</p>
-    <p class="hora-grande">14:00 PM</p>
+    <p class="hora-grande">20:00 PM</p>
     <div class="lugar">
-      <div><span class="script">Lugar:</span><p>Iglesia Tupiza</p><span class="script">Hora:</span><p>14:00 PM</p></div>
+      <div><span class="script">Lugar:</span><p>Iglesia Tupiza</p><span class="script">Hora:</span><p>20:00 PM</p></div>
       <div style="display:grid;place-items:center"><svg viewBox="0 0 300 150" aria-hidden="true">
       <path d="M80 70 V108 C110 140 190 140 220 108 V70" fill="#6a1832" stroke="#c9a36a" stroke-width="2"/>
       <path d="M150 14 L290 62 L150 112 L10 62 Z" fill="#7a1f3d" stroke="#c9a36a" stroke-width="2.5"/>
@@ -200,6 +198,7 @@ var DATOS={
   nombre:"Anel Guadalupe",apellido:"Cruz Mollo",fecha:"2026-12-12T20:00:00",
   whatsapp:"59174255994",mensaje:"Hola, confirmo mi asistencia a tu graduación.",
   direccion:"Iglesia, Tupiza, Bolivia", /* texto que busca Google Maps al tocar CÓMO LLEGAR */
+  foto:"anel.jfif", /* nombre de tu foto, en la MISMA carpeta que este archivo */
   mapaUrl:"",   /* opcional: pega aquí el enlace exacto de Google Maps (Compartir > Copiar enlace) */
   mapaImg:""    /* opcional: nombre de tu imagen del mapa, ej: "mapa.jpg" (misma carpeta) */
 };
@@ -259,13 +258,13 @@ function tic(){
 }
 tic();setInterval(tic,1000);
 
-/* Foto */
-$('fotoIn').onchange=function(e){
-  var f=e.target.files[0];if(!f)return;
-  var r=new FileReader();
-  r.onload=function(){$('fotoBox').innerHTML='<img alt="Foto de '+DATOS.nombre+'" src="'+r.result+'">'};
-  r.readAsDataURL(f);
-};
+/* Foto fija */
+if(DATOS.foto){
+  var im=new Image();
+  im.alt="Foto de "+DATOS.nombre;
+  im.onload=function(){$('fotoBox').innerHTML='';$('fotoBox').appendChild(im)};
+  im.src=DATOS.foto;
+}
 
 /* Música suave (generada en el navegador) */
 var ctx,timer,sonando=false,notas=[261.6,329.6,392,523.3,392,329.6,293.7,349.2,440,587.3,440,349.2],k=0;
